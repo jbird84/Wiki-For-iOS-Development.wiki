@@ -71,3 +71,45 @@ class Product {
     func findTotalCost(productColor: ProductColor) { }
 }
 ```
+
+Now both Windows and Doors can inherit Product and _override_ the findTotalCost() method. 
+
+```Swift
+class Window: Product {
+
+    override func findTotalCost(productColor: ProductColor) {
+        switch productColor {
+        case .black:
+            cost = 145
+        case .red:
+            cost = 165
+        case .blue:
+            cost = 200
+        case .green:
+            cost = 355
+        case .yellow:
+            cost = 600
+        }
+    }
+}  
+
+class Door: Product {
+
+    override func findTotalCost(productColor: ProductColor) {
+        switch productColor {
+        case .black:
+            cost = 555
+        case .red:
+            cost = 725
+        case .blue:
+            cost = 700
+        case .green:
+            cost = 875
+        case .yellow:
+            cost = 1000
+        }
+    }
+}
+```
+
+See we are able to override the method for each class above to work in our favor. That is the beauty of Polymorphism!
