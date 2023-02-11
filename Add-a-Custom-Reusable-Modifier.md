@@ -32,3 +32,37 @@ extension Image {
     }
 }
 ```
+Now you can call it in your views that have images like this: 
+```Swift
+struct ReusableModifierView: View {
+    var body: some View {
+            Image("addCamera")
+                .newCatchImageModifier(isTapped: true)
+    }
+}
+```
+
+# You can create a reusable modifier for Text, Button, and other Views as well
+
+ Create the reusable modifier:
+```Swift 
+struct CustomLabelModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(20)
+            .background(.white)
+            .foregroundColor(.blue)
+            .font(.headline)
+    }
+}
+```
+
+Now call this modifier like this: 
+```Swift
+struct ContentView: View {
+    var body: some View {
+        Text("Hello, SwiftUI")
+            .modifier(CustomLabelModifier())
+    }
+}
+```
